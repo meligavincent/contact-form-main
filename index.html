@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png" />
+
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./script.js" defer></script>
+
+  <title>Frontend Mentor | Contact form</title>
+</head>
+
+<body>
+  <main class="page">
+    <div class="contact-layout">
+      <div
+        class="success-toast"
+        id="success-toast"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        tabindex="-1"
+        hidden
+      >
+        <svg
+          class="success-toast__icon"
+          width="20"
+          height="21"
+          viewBox="0 0 20 21"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M14.28 7.22a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 0 1-1.06 0l-2.5-2.5a.75.75 0 1 1 1.06-1.06l1.97 1.97 4.47-4.47a.75.75 0 0 1 1.06 0Z"
+            fill="currentColor"
+          />
+          <path
+            d="M10 2.75a7.75 7.75 0 1 0 0 15.5 7.75 7.75 0 0 0 0-15.5ZM.75 10.5a9.25 9.25 0 1 1 18.5 0 9.25 9.25 0 0 1-18.5 0Z"
+            fill="currentColor"
+          />
+        </svg>
+
+        <div>
+          <p class="success-toast__title">Message Sent!</p>
+          <p class="success-toast__message">
+            Thanks for completing the form. We'll be in touch soon!
+          </p>
+        </div>
+      </div>
+
+      <section class="contact-card" aria-labelledby="contact-title">
+        <h1 id="contact-title">Contact Us</h1>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="first-name">
+                First Name <span aria-hidden="true">*</span>
+              </label>
+
+              <input
+                id="first-name"
+                name="firstName"
+                type="text"
+                autocomplete="given-name"
+                required
+                aria-describedby="first-name-error"
+              />
+
+              <p class="error-message" id="first-name-error" hidden>
+                This field is required
+              </p>
+            </div>
+
+            <div class="form-field">
+              <label for="last-name">
+                Last Name <span aria-hidden="true">*</span>
+              </label>
+
+              <input
+                id="last-name"
+                name="lastName"
+                type="text"
+                autocomplete="family-name"
+                required
+                aria-describedby="last-name-error"
+              />
+
+              <p class="error-message" id="last-name-error" hidden>
+                This field is required
+              </p>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="email-address">
+              Email Address <span aria-hidden="true">*</span>
+            </label>
+
+            <input
+              id="email-address"
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              required
+              aria-describedby="email-address-error"
+            />
+
+            <p class="error-message" id="email-address-error" hidden>
+              This field is required
+            </p>
+          </div>
+
+          <fieldset
+            class="form-field query-fieldset"
+            aria-describedby="query-type-error"
+          >
+            <legend>
+              Query Type <span aria-hidden="true">*</span>
+            </legend>
+
+            <div class="options-grid">
+              <label class="option-card">
+                <input
+                  class="radio-control"
+                  type="radio"
+                  name="queryType"
+                  value="general-enquiry"
+                  required
+                />
+                <span>General Enquiry</span>
+              </label>
+
+              <label class="option-card">
+                <input
+                  class="radio-control"
+                  type="radio"
+                  name="queryType"
+                  value="support-request"
+                  required
+                />
+                <span>Support Request</span>
+              </label>
+            </div>
+
+            <p class="error-message" id="query-type-error" hidden>
+              Please select a query type
+            </p>
+          </fieldset>
+
+          <div class="form-field">
+            <label for="message">
+              Message <span aria-hidden="true">*</span>
+            </label>
+
+            <textarea
+              id="message"
+              name="message"
+              required
+              aria-describedby="message-error"
+            ></textarea>
+
+            <p class="error-message" id="message-error" hidden>
+              This field is required
+            </p>
+          </div>
+
+          <div class="form-field consent-field">
+            <label class="consent-control" for="consent">
+              <input
+                id="consent"
+                name="consent"
+                type="checkbox"
+                required
+                aria-describedby="consent-error"
+              />
+
+              <span>
+                I consent to being contacted by the team
+                <span aria-hidden="true">*</span>
+              </span>
+            </label>
+
+            <p class="error-message" id="consent-error" hidden>
+              To submit this form, please consent to being contacted
+            </p>
+          </div>
+
+          <button class="submit-button" type="submit">
+            Submit
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

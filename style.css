@@ -1,0 +1,407 @@
+@font-face {
+  font-family: "Karla";
+  src: url("./assets/fonts/Karla-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --color-green-200: hsl(148, 38%, 91%);
+  --color-green-600: hsl(169, 82%, 27%);
+  --color-green-900: hsl(187, 24%, 22%);
+  --color-green-950: hsl(170, 85%, 16%);
+
+  --color-red: hsl(0, 66%, 54%);
+
+  --color-white: hsl(0, 0%, 100%);
+  --color-grey-500: hsl(186, 15%, 59%);
+  --color-grey-900: hsl(187, 24%, 22%);
+
+  --font-family-base: "Karla", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+
+  --shadow-soft: 0 1.5rem 3rem hsla(187, 24%, 22%, 0.08);
+
+  --transition-fast: 160ms ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  min-width: 20rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+
+  font-family: var(--font-family-base);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-grey-900);
+
+  background-color: var(--color-green-200);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+input,
+textarea {
+  color: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 8rem 1.5rem;
+}
+
+.contact-layout {
+  width: min(100%, 46rem);
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+}
+
+.contact-card {
+  width: 100%;
+  padding: 2.5rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-soft);
+}
+
+h1 {
+  margin: 0 0 2rem;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--color-green-900);
+}
+
+.contact-form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-field {
+  min-width: 0;
+}
+
+label,
+legend {
+  display: block;
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-grey-900);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+label span[aria-hidden="true"],
+legend span[aria-hidden="true"] {
+  margin-left: 0.5rem;
+  color: var(--color-green-600);
+  font-weight: 700;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  border: 0.0625rem solid var(--color-grey-500);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-white);
+
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+input[type="text"],
+input[type="email"] {
+  min-height: 3.1875rem;
+  padding: 0.75rem 1.5rem;
+}
+
+textarea {
+  min-height: 6.5625rem;
+  padding: 0.75rem 1.5rem;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-green-600);
+  box-shadow: 0 0 0 0.1875rem hsla(169, 82%, 27%, 0.18);
+}
+
+input[type="text"]:focus-visible,
+input[type="email"]:focus-visible,
+textarea:focus-visible,
+.radio-control:focus-visible,
+#consent:focus-visible,
+.submit-button:focus-visible,
+.success-toast:focus-visible {
+  outline: 0.1875rem solid hsla(169, 82%, 27%, 0.35);
+  outline-offset: 0.1875rem;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.option-card {
+  min-height: 3.1875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+  border: 0.0625rem solid var(--color-grey-500);
+  border-radius: var(--radius-sm);
+
+  color: var(--color-grey-900);
+  background-color: var(--color-white);
+  cursor: pointer;
+
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.radio-control {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+  margin: 0;
+
+  accent-color: var(--color-green-600);
+  cursor: pointer;
+}
+
+.option-card:has(.radio-control:checked) {
+  border-color: var(--color-green-600);
+  background-color: var(--color-green-200);
+}
+
+.option-card:has(.radio-control:focus-visible),
+.consent-control:has(#consent:focus-visible) {
+  outline: 0.1875rem solid hsla(169, 82%, 27%, 0.35);
+  outline-offset: 0.1875rem;
+}
+
+.consent-field {
+  margin-top: 0.25rem;
+}
+
+.consent-control {
+  display: grid;
+  grid-template-columns: 1.125rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+
+  margin: 0;
+  cursor: pointer;
+}
+
+#consent {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0.1875rem 0 0;
+
+  accent-color: var(--color-green-600);
+  cursor: pointer;
+}
+
+.error-message {
+  margin: 0.5rem 0 0;
+  color: var(--color-red);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.error-message[hidden] {
+  display: none;
+}
+
+.form-field.is-invalid input[type="text"],
+.form-field.is-invalid input[type="email"],
+.form-field.is-invalid textarea {
+  border-color: var(--color-red);
+}
+
+.query-fieldset.is-invalid .option-card {
+  border-color: var(--color-red);
+}
+
+.consent-field.is-invalid .consent-control {
+  color: var(--color-red);
+}
+
+.submit-button {
+  min-height: 3.6875rem;
+  display: inline-grid;
+  place-items: center;
+
+  margin-top: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: var(--radius-sm);
+
+  color: var(--color-white);
+  background-color: var(--color-green-600);
+
+  font-weight: 700;
+  letter-spacing: 0.02em;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.submit-button:active {
+  transform: translateY(0.0625rem);
+}
+
+.success-toast {
+  width: min(100%, 28.125rem);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+
+  color: var(--color-white);
+  background-color: var(--color-green-900);
+  box-shadow: 0 1rem 2rem hsla(187, 24%, 22%, 0.18);
+}
+
+.success-toast[hidden] {
+  display: none;
+}
+
+.success-toast__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.125rem;
+  color: var(--color-white);
+}
+
+.success-toast__title {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.success-toast__message {
+  margin: 0;
+  color: var(--color-green-200);
+}
+
+@media (hover: hover) {
+  input[type="text"]:hover,
+  input[type="email"]:hover,
+  textarea:hover,
+  .option-card:hover {
+    border-color: var(--color-green-600);
+  }
+
+  .submit-button:hover {
+    background-color: var(--color-green-950);
+  }
+}
+
+@media (max-width: 43.75rem) {
+  .page {
+    align-items: start;
+    padding: 2rem 1rem;
+  }
+
+  .contact-layout {
+    gap: 1.5rem;
+  }
+
+  .contact-card {
+    padding: 1.5rem;
+  }
+
+  h1 {
+    margin-bottom: 1.75rem;
+  }
+
+  .contact-form {
+    gap: 1.5rem;
+  }
+
+  .form-row,
+  .options-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  textarea {
+    min-height: 15rem;
+  }
+
+  .submit-button {
+    margin-top: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .submit-button:active {
+    transform: none;
+  }
+}
